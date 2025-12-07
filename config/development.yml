@@ -2,7 +2,7 @@ logger:
   transports: ['console']
 
 mongodb:
-  uri: 'mongodb://localhost:27017/frm-boilerplate-dev'
+  uri: 'mongodb+srv://Sri:Sri12345%40@cluster0.mypfzii.mongodb.net/frm-boilerplate-dev?appName=Cluster0'
 
 temporal:
   server_address: 'localhost:7233'
@@ -22,9 +22,9 @@ account:
   enable_bootstrap_tasks: true
   create_test_user_account: true
   test_user:
-    first_name: "Dev"
-    last_name: "User"
-    username: "dev@example.com"
-    password: "devpassword"
+    first_name: 'Dev'
+    last_name: 'User'
+    username: 'dev@example.com'
+    password: 'devpassword'
 
-BOOTSTRAP_APP: true
+BOOTSTRAP_APP: false

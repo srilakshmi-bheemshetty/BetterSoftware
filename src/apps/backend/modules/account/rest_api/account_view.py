@@ -32,6 +32,8 @@ class AccountView(MethodView):
         elif "username" in request_data and "password" in request_data:
             account_params = CreateAccountByUsernameAndPasswordParams(**request_data)
             account = AccountService.create_account_by_username_and_password(params=account_params)
+        else:
+            raise AccountBadRequestError("Request must contain either 'phone_number' or 'username' and 'password'")
         account_dict = asdict(account)
         return jsonify(account_dict), 201
 

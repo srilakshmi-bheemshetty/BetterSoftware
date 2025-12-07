@@ -5,10 +5,13 @@ from typing import Union
 from flask import Blueprint, send_from_directory
 from werkzeug.wrappers import Response
 
-satic_root = "../../../"
+# Get the absolute path to the project root
+current_file = os.path.abspath(__file__)
+backend_dir = os.path.dirname(os.path.dirname(current_file))
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(backend_dir)))
 
 # Serve react
-react_public_dir: str = os.path.join(os.getcwd(), f"{satic_root}/dist/public/")
+react_public_dir: str = os.path.join(project_root, "dist/public/")
 react_blueprint = Blueprint("react", __name__, static_folder=react_public_dir, url_prefix="/")
 
 MISSING_STATIC_ROOT_ERR_MESSAGE = "Unable to resolve react root path"
@@ -34,7 +37,7 @@ def serve_css() -> Response:
 
 
 # Server react static images
-react_img_assets_dir: str = os.path.join(os.getcwd(), f"{satic_root}/dist/assets/img")
+react_img_assets_dir: str = os.path.join(project_root, "dist/assets/img")
 img_assets_blueprint = Blueprint("image_assets", __name__, static_folder=react_img_assets_dir, url_prefix="/assets")
 
 
